@@ -889,7 +889,7 @@
         }
 
 
-
+// Functions that are used to add checkboxes that automatically populate when base resourcing is enacted
 const day1BaseCheckbox = document.getElementById('day1BaseResourcing');
 
 day1BaseCheckbox.addEventListener('change', function () {
@@ -906,7 +906,21 @@ day1BaseCheckbox.addEventListener('change', function () {
     }
 });
 
+.day-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
 
+.base-resource-option {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.65em;
+    color: #666;
+    font-weight: normal;
+}
 
 
 
