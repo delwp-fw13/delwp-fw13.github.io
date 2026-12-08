@@ -628,35 +628,29 @@
             <div class="resourcing-grid">
                 <!-- Left Side: Days 1-3 with Shifts -->
                 <div>
-                    <!-- Day 1 -->
-                    <div class="day-group">
-                        <div class="day-title">Day 1 (Tomorrow)</div>
-                        <div class="input-header">
-                            <div></div>
-                            <div class="input-label">Enter resources...</div>
-                            <div class="input-label">Start time</div>
-                        </div>
-                        <div class="shift-row-with-time">
-                            <div class="shift-label">Day</div>
-                            <input type="text" class="resource-input" placeholder="">
-                            <input type="text" class="time-input" placeholder="">
-                        </div>
-                        <div class="shift-row-with-time">
-                            <div class="shift-label">Swing</div>
-                            <input type="text" class="resource-input" placeholder="">
-                            <input type="text" class="time-input" placeholder="">
-                        </div>
-                        <div class="shift-row-with-time">
-                            <div class="shift-label">Swing</div>
-                            <input type="text" class="resource-input" placeholder="">
-                            <input type="text" class="time-input" placeholder="">
-                        </div>
-                        <div class="shift-row-with-time">
-                            <div class="shift-label">Night</div>
-                            <input type="text" class="resource-input" placeholder="">
-                            <input type="text" class="time-input" placeholder="">
-                        </div>
-                    </div>
+<!-- Day 1 -->
+<div class="day-group">
+
+    <div class="day-title-row">
+        <div class="day-title">Day 1 (Tomorrow)</div>
+
+        <label class="base-resource-option">
+            <input type="checkbox" id="day1BaseResourcing">
+            Check for Base resourcing
+        </label>
+    </div>
+
+    <div class="input-header">
+        <div></div>
+        <div class="input-label">Enter resources...</div>
+        <div class="input-label">Start time</div>
+    </div>
+
+    <div class="shift-row-with-time">
+        <div class="shift-label">Day</div>
+        <input type="text" class="resource-input" id="day1DayResource">
+        <input type="text" class="time-input" id="day1DayTime">
+    </div>
 
                     <!-- Day 2 -->
                     <div class="day-group">
@@ -716,6 +710,12 @@
                             <input type="text" class="resource-input" placeholder="">
                             <input type="text" class="time-input" placeholder="">
                         </div>
+                    
+                        <!-- Contact Info -->
+                    <div class="contact-info">
+                        For any issues contact the FFMVic & CFA Predictive Services Unit
+                    </div>
+                        
                     </div>
                 </div>
 
@@ -774,11 +774,6 @@
                             placeholder="">
                         </textarea>
                      </div>
-
-                    <!-- Contact Info -->
-                    <div class="contact-info">
-                        For any issues contact the DEECA & CFA Predictive Services Unit
-                    </div>
                 </div>
             </div>
         </div>
@@ -892,6 +887,30 @@
             responseElement.textContent = response;
             responseElement.className = 'response-value ' + responseClass;
         }
+
+
+
+const day1BaseCheckbox = document.getElementById('day1BaseResourcing');
+
+day1BaseCheckbox.addEventListener('change', function () {
+
+    const resourceField = document.getElementById('day1DayResource');
+    const timeField = document.getElementById('day1DayTime');
+
+    if (this.checked) {
+        resourceField.value = 'Base Resourcing';
+        timeField.value = '0800';
+    } else {
+        resourceField.value = '';
+        timeField.value = '';
+    }
+});
+
+
+
+
+
+        
     </script>
 </body>
 </html>
