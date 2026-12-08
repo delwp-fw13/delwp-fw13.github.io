@@ -715,7 +715,11 @@
                             <div class="shift-label">Night</div>
                             <input type="text" class="resource-input" placeholder="">
                             <input type="text" class="time-input" placeholder="">
-                        </div>
+                        </div>    
+                    </div>
+                    <!-- Contact Info -->
+                    <div class="contact-info">
+                        For any issues contact the DEECA & CFA Predictive Services Unit
                     </div>
                 </div>
 
@@ -775,10 +779,6 @@
                         </textarea>
                      </div>
 
-                    <!-- Contact Info -->
-                    <div class="contact-info">
-                        For any issues contact the DEECA & CFA Predictive Services Unit
-                    </div>
                 </div>
             </div>
         </div>
@@ -835,19 +835,19 @@
             if (period === 'period1') {
                 // 1-3 Day Period responses
                 if (periodAnswers.q1 === 'yes') {
-                    response = 'Ensure enhanced resourcing on the day before the Catastrophic day.\n \n Full FBAn resourcing on Catastrophic day including: \n 0700 Day Shift \n 1200 Swing Shift \n 1900 Night Shift \n \n Brief Room Manager and SRC\nEscalate to SRC or Chiefs if Predictive Services cannot meet expected resourcing \n \n Obtain additional resourcing if Public Facing Predictions are required';
+                    response = 'Ensure enhanced resourcing on the day before and after the Catastrophic day.\n \n Full FBAn resourcing on Catastrophic day may include: \n 0700 Day Shift \n 1200 Swing Shift \n 1900 Night Shift \n \n Brief Room Manager and SRC\nEscalate to SRC or Chiefs if Predictive Services cannot meet expected resourcing \n \n Obtain additional resourcing if Public Facing Predictions are required  \n Support Regional FBAn activations';
                     responseClass = 'response-catastrophic';
                 }
                 else if (periodAnswers.q2 === 'yes') {
-                    response = 'Ensure enhanced resourcing including Swing Shifts \n \n Defer non Critical products\nBrief Room Manager and SRC\nEscalate to SRC or Chiefs if Predictive Services cannot meet expected resourcing \n \n Obtain additional resourcing if Public Facing Predictions are required';
+                    response = 'Ensure enhanced resourcing on the day before the Extreme day including day before Extreme day \n \n On Extreme days consider Night shift if conditions require it, a swing shift is essential \n \n Brief Room Manager and SRC\nEscalate to SRC or Chiefs if Predictive Services cannot meet expected resourcing \n \n Obtain additional resourcing if Public Facing Predictions are required  \n Support Regional FBAn activations';
                     responseClass = 'response-extreme-2';
                 }
                 else if (periodAnswers.q3 === 'yes') {
-                    response = 'Ensure enhanced resourcing including Swing Shift \n \n Prioritise active fires and risk scenarios\nBrief Room Manager and SRC\nDocument observations and risk factors in line with Advisory Bulletin 1';
+                    response = 'Ensure enhanced resourcing including Swing Shift \n \n Prioritise active fires and risk scenarios\nBrief Room Manager and SRC\nDocument observations and risk factors \n Support Regional FBAn activations';
                     responseClass = 'response-extreme-1';
                 }
                 else if (periodAnswers.q4 === 'yes' || periodAnswers.q5 === 'yes') {
-                    response = 'Assess need for enhanced resourcing \n \n Prioritise active fires and risk scenarios\nBrief Room Manager and SRC \n Document observations and risk factors in line with Advisory Bulletin 1 \n Assess current and expected workload';
+                    response = 'Assess need for enhanced resourcing \n \n Prioritise active fires and risk scenarios\nBrief Room Manager and SRC \n Document observations and risk factors \n Assess current and expected workload';
                     responseClass = 'response-enhanced';
                 }
                 else if (periodAnswers.q6 === 'yes') {
@@ -861,7 +861,7 @@
             } else {
                 // 4-6 Day Period responses
                 if (periodAnswers.q1 === 'yes') {
-                    response = 'Seek further details and notify SCC room manager and SRC\n \n If confident of catastrophic FBI consider early activation of additional resources \n \n Prepare and position roster for sustained coverage\nPrepare and support briefings as required\nDefer non critical predictive products\nSupport Regional FBAn activations';
+                    response = 'Seek further details and notify SCC room manager and SRC\n \n If confident of catastrophic FBI consider early activation of additional resources \n \n Prepare and position roster for sustained coverage\nPrepare and support briefings as required\nDefer non critical predictive products \n Support Regional FBAn activations';
                     responseClass = 'response-catastrophic';
                 }
                 else if (periodAnswers.q2 === 'yes') {
