@@ -838,7 +838,9 @@ for (let i = 0; i <= 6; i++) {
                 const value = this.dataset.value;
                 
                 // Remove selected class from all buttons in this question for this period
-                document.querySelectorAll(`[data-period="${period}"][data-question="${question}"]`).forEach(btn => {
+document.querySelectorAll(
+    `[data-period="${period}"][data-question="${question}"]`
+).forEach(btn => {
                     btn.classList.remove('selected');
                 });
                 
