@@ -436,7 +436,7 @@
             <div class="header-inputs">
                 <div class="header-input-row">
                     <label class="header-label">Date:</label>
-                    <input type="text" class="header-input-field" id="currentDate">
+                    <div class="day-title" id="todayTitle">Today</div>
                 </div>
                 <div class="header-input-row">
                     <label class="header-label">FBAn Name:</label>
@@ -632,7 +632,7 @@
                 <div>
                     <!-- Day 1 -->
                     <div class="day-group">
-                        <div class="day-title">Day 1 (Tomorrow) <input type="text" id="day1Date" class="resource-input"></div>
+                        <div class="day-title">Day 1 (Tomorrow) <div class="day-title" id="todayTitle">Today</div></div>
                         <div class="input-header">
                             <div></div>
                             <div class="input-label">Enter resources...</div>
@@ -793,27 +793,33 @@
 
     <script>
         
-        // Populate today's date
-const today = new Date();
+        // Populate today's date and next 6 days
+const titles = [
+    "todayTitle",
+    "day1Title",
+    "day2Title",
+    "day3Title",
+    "day4Title",
+    "day5Title",
+    "day6Title"
+];
 
-const formattedDate =
-    String(today.getDate()).padStart(2, '0') + '/' +
-    String(today.getMonth() + 1).padStart(2, '0') + '/' +
-    today.getFullYear();
-
-document.getElementById('currentDate').value = formattedDate;
-
-        // Populate next 6 days
-        for (let i = 1; i <= 6; i++) {
-    const futureDate = new Date();
-    futureDate.setDate(futureDate.getDate() + i);
+for (let i = 0; i <= 6; i++) {
+    const date = new Date();
+    date.setDate(date.getDate() + i);
 
     const formattedDate =
-        String(futureDate.getDate()).padStart(2, '0') + '/' +
-        String(futureDate.getMonth() + 1).padStart(2, '0') + '/' +
-        futureDate.getFullYear();
+        String(date.getDate()).padStart(2, '0') + '/' +
+        String(date.getMonth() + 1).padStart(2, '0') + '/' +
+        date.getFullYear();
 
-    document.getElementById(`day${i}Date`).value = formattedDate;
+    if (i === 0) {
+        document.getElementById(titles[i]).textContent =
+            `Today (${formattedDate})`;
+    } else {
+        document.getElementById(titles[i]).textContent =
+            `Day ${i} (${formattedDate})`;
+    }
 }
         
         const answers = {
