@@ -436,7 +436,7 @@
             <div class="header-inputs">
                 <div class="header-input-row">
                     <label class="header-label">Date:</label>
-                    <div class="day-title" id="todayTitle">Today</div>
+                    <div class="day-title" id="todayTitle"></div>
                 </div>
                 <div class="header-input-row">
                     <label class="header-label">FBAn Name:</label>
@@ -632,7 +632,7 @@
                 <div>
                     <!-- Day 1 -->
                     <div class="day-group">
-                        <div class="day-title">Day 1 (Tomorrow) <div class="day-title" id="todayTitle">Today</div></div>
+                        <div class="day-title">Day 1 (Tomorrow) <div class="day-title" id="day1Title"></div></div>
                         <div class="input-header">
                             <div></div>
                             <div class="input-label">Enter resources...</div>
@@ -813,15 +813,10 @@ for (let i = 0; i <= 6; i++) {
         String(date.getMonth() + 1).padStart(2, '0') + '/' +
         date.getFullYear();
 
-    if (i === 0) {
-        document.getElementById(titles[i]).textContent =
-            `Today (${formattedDate})`;
-    } else {
-        document.getElementById(titles[i]).textContent =
-            `Day ${i} (${formattedDate})`;
-    }
+    document.getElementById(titles[i]).textContent = formattedDate;
 }
-        
+
+        // different code
         const answers = {
             period1: { q1: null, q2: null, q3: null, q4: null, q5: null, q6: null },
             period2: { q1: null, q2: null, q3: null, q4: null, q5: null, q6: null }
@@ -850,6 +845,7 @@ for (let i = 0; i <= 6; i++) {
             });
         });
 
+        // calcluate response function
         function calculateResponse(period) {
             const periodAnswers = answers[period];
             
