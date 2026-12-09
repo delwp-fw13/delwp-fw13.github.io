@@ -803,7 +803,6 @@
         
         // Populate today's date and next 6 days for resourcing box
 const titles = [
- "todayTitle",
  "day1Title",
  "day2Title",
  "day3Title",
@@ -812,7 +811,7 @@ const titles = [
  "day6Title"
 ];
 
-for (let i = 0; i <= 6; i++) {
+for (let i = 1; i <= 6; i++) {
  const date = new Date();
  date.setDate(date.getDate() + i);
 
@@ -831,10 +830,8 @@ for (let i = 0; i <= 6; i++) {
         const titlesX = [
  "todayTitleX",
  "day1TitleX",
- "day2TitleX",
  "day3TitleX",
  "day4TitleX",
- "day5TitleX",
  "day6TitleX"
 ];
 
