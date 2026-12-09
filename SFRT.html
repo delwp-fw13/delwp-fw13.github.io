@@ -801,7 +801,7 @@
 
     <script>
         
-        // Populate today's date and next 6 days for resourcing box
+        // Populate next 6 days dates for resourcing box
 const titles = [
  "day1Title",
  "day2Title",
@@ -811,9 +811,9 @@ const titles = [
  "day6Title"
 ];
 
-for (let i = 1; i <= 6; i++) {
+for (let i = 0; i < 6; i++) {
  const date = new Date();
- date.setDate(date.getDate() + i);
+ date.setDate(date.getDate() + i + 1);
 
  const formattedDate =
  String(date.getDate()).padStart(2, '0') + '/' +
@@ -827,7 +827,7 @@ for (let i = 1; i <= 6; i++) {
 
         // Populate today's date and next 6 days for titles
 
-        const titlesX = [
+const titlesX = [
  "todayTitleX",
  "day1TitleX",
  "day3TitleX",
@@ -835,7 +835,7 @@ for (let i = 1; i <= 6; i++) {
  "day6TitleX"
 ];
 
-for (let i = 0; i <= 6; i++) {
+for (let i = 0; i < titlesX.length; i++) {
  const date = new Date();
  date.setDate(date.getDate() + i);
 
