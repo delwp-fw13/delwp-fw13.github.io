@@ -436,7 +436,7 @@
             <div class="header-inputs">
                 <div class="header-input-row">
                     <label class="header-label">Date:</label>
-                    <div class="day-title" id="todayTitle"></div>
+                    <div class="day-title" id="todayTitleX"></div>
                 </div>
                 <div class="header-input-row">
                     <label class="header-label">FBAn Name:</label>
@@ -452,7 +452,7 @@
                 <div class="period-header">📅 1-3 Day Period</div>
                 <div class="forecast-dates-row">
                     <label class="forecast-label">Forecast dates:</label>
-                    <div class="day-title"><span id="day1Title"></span> - <span id="day3Title"></span></div>
+                    <div class="day-title"><span id="day1TitleX"></span> - <span id="day3TitleX"></span></div>
                 </div>
 
                 <!-- Question 1 -->
@@ -539,7 +539,7 @@
                 <div class="period-header">📅 4-6 Day Period</div>
                 <div class="forecast-dates-row">
                 <label class="forecast-label">Forecast dates:</label>
-                <div class="day-title"><span id="day4Title"></span> - <span id="day6Title"></span></div>
+                <div class="day-title"><span id="day4TitleX"></span> - <span id="day6TitleX"></span></div>
                 </div>
 
                 <!-- Question 1 -->
@@ -801,7 +801,7 @@
 
     <script>
         
-        // Populate today's date and next 6 days
+        // Populate today's date and next 6 days for resourcing box
 const titles = [
  "todayTitle",
  "day1Title",
@@ -822,6 +822,32 @@ for (let i = 0; i <= 6; i++) {
  date.getFullYear();
 
  document.getElementById(titles[i]).textContent = formattedDate;
+}
+
+
+
+        // Populate today's date and next 6 days for titles
+
+        const titlesX = [
+ "todayTitleX",
+ "day1TitleX",
+ "day2TitleX",
+ "day3TitleX",
+ "day4TitleX",
+ "day5TitleX",
+ "day6TitleX"
+];
+
+for (let i = 0; i <= 6; i++) {
+ const date = new Date();
+ date.setDate(date.getDate() + i);
+
+ const formattedDate =
+ String(date.getDate()).padStart(2, '0') + '/' +
+ String(date.getMonth() + 1).padStart(2, '0') + '/' +
+ date.getFullYear();
+
+ document.getElementById(titlesX[i]).textContent = formattedDate;
 }
 
         // different code
