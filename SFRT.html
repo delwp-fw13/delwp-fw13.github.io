@@ -766,7 +766,7 @@
 
                      <!-- Additional SCC Requirements-->
                      <div class="day-group">
-                        <div class="day-title">Non FBAn Desk SCC Requirements</div>
+                        <div class="day-title">Non Ops Desk SCC FBAn Requirements</div>
                         <div style="font-size: 0.65em; color: #666; margin-bottom: 6px;">
                         For example: Fire Reconstructions, Public Facing Predictions, or Long Term Analysts for Strategic Planning.
                         </div>
@@ -803,25 +803,25 @@
         
         // Populate today's date and next 6 days
 const titles = [
-    "todayTitle",
-    "day1Title",
-    "day2Title",
-    "day3Title",
-    "day4Title",
-    "day5Title",
-    "day6Title"
+ "todayTitle",
+ "day1Title",
+ "day2Title",
+ "day3Title",
+ "day4Title",
+ "day5Title",
+ "day6Title"
 ];
 
 for (let i = 0; i <= 6; i++) {
-    const date = new Date();
-    date.setDate(date.getDate() + i);
+ const date = new Date();
+ date.setDate(date.getDate() + i);
 
-    const formattedDate =
-        String(date.getDate()).padStart(2, '0') + '/' +
-        String(date.getMonth() + 1).padStart(2, '0') + '/' +
-        date.getFullYear();
+ const formattedDate =
+ String(date.getDate()).padStart(2, '0') + '/' +
+ String(date.getMonth() + 1).padStart(2, '0') + '/' +
+ date.getFullYear();
 
-    document.getElementById(titles[i]).textContent = formattedDate;
+ document.getElementById(titles[i]).textContent = formattedDate;
 }
 
         // different code
